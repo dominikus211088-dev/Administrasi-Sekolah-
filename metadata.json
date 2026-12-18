@@ -1,0 +1,8 @@
+{
+  "name": "Remix SIAS-SD — Administrasi Sekolah Dasar",
+  "description": "Sistem Informasi Administrasi Sekolah Dasar lengkap sesuai Kurikulum Merdeka, Dapodik, BOSP, Persuratan Dinas, dan Standar Sarpras terbaru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

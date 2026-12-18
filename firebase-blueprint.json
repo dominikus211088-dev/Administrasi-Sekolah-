@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "SchoolProfile": {
+      "title": "SchoolProfile",
+      "description": "Identitas pokok Sekolah Dasar (NPSN, Kepala Sekolah, Tahun Ajaran, Kurikulum).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "npsn": { "type": "string", "minLength": 8, "maxLength": 12, "pattern": "^[0-9]+$" },
+        "nss": { "type": "string", "maxLength": 30 },
+        "namaSekolah": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "statusSekolah": { "type": "string", "enum": ["Negeri", "Swasta"] },
+        "akreditasi": { "type": "string", "enum": ["A", "B", "C", "Belum Terakreditasi"] },
+        "alamat": { "type": "string", "maxLength": 250 },
+        "kelurahan": { "type": "string", "maxLength": 80 },
+        "kecamatan": { "type": "string", "maxLength": 80 },
+        "kabupatenKota": { "type": "string", "maxLength": 80 },
+        "provinsi": { "type": "string", "maxLength": 80 },
+        "kodePos": { "type": "string", "maxLength": 10 },
+        "telepon": { "type": "string", "maxLength": 30 },
+        "emailSekolah": { "type": "string", "maxLength": 100 },
+        "kepalaSekolah": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nipKepalaSekolah": { "type": "string", "maxLength": 30 },
+        "bendaharaBos": { "type": "string", "maxLength": 100 },
+        "operatorSekolah": { "type": "string", "maxLength": 100 },
+        "tahunAjaran": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "kurikulum": { "type": "string", "enum": ["Kurikulum Merdeka", "Kurikulum 2013 (Transisi)"] },
+        "seededDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "npsn", "namaSekolah", "statusSekolah", "akreditasi", "kepalaSekolah", "tahunAjaran", "semester", "kurikulum", "seededDemo", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Data induk peserta didik SD sesuai format Dapodik.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nis": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "nisn": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{10}$" },
+        "nik": { "type": "string", "maxLength": 16 },
+        "namaLengkap": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "jenisKelamin": { "type": "string", "enum": ["L", "P"] },
+        "tempatLahir": { "type": "string", "maxLength": 80 },
+        "tanggalLahir": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "agama": { "type": "string", "enum": ["Islam", "Kristen", "Katolik", "Hindu", "Buddha", "Khonghucu"] },
+        "kelas": { "type": "string", "enum": ["1", "2", "3", "4", "5", "6"] },
+        "rombel": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "fase": { "type": "string", "enum": ["A", "B", "C"] },
+        "namaAyah": { "type": "string", "maxLength": 100 },
+        "namaIbu": { "type": "string", "maxLength": 100 },
+        "noHpOrtu": { "type": "string", "maxLength": 25 },
+        "alamat": { "type": "string", "maxLength": 250 },
+        "penerimaPip": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Aktif", "Mutasi Keluar", "Lulus"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "nis", "nisn", "namaLengkap", "jenisKelamin", "tanggalLahir", "agama", "kelas", "rombel", "fase", "penerimaPip", "status", "createdAt", "updatedAt"]
+    },
+    "Staff": {
+      "title": "Staff",
+      "description": "Data Pendidik dan Tenaga Kependidikan (GTK) SD.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "namaLengkap": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nip": { "type": "string", "maxLength": 30 },
+        "nuptk": { "type": "string", "maxLength": 20 },
+        "jenisKelamin": { "type": "string", "enum": ["L", "P"] },
+        "jabatan": { "type": "string", "enum": ["Kepala Sekolah", "Guru Kelas", "Guru PAI", "Guru PJOK", "Guru Bahasa Inggris", "Tenaga Administrasi", "Operator Dapodik", "Pustakawan", "Penjaga Sekolah"] },
+        "statusKepegawaian": { "type": "string", "enum": ["PNS", "PPPK", "GTT/Honorer", "PTT"] },
+        "pangkatGolongan": { "type": "string", "maxLength": 40 },
+        "pendidikanTerakhir": { "type": "string", "maxLength": 30 },
+        "sertifikasi": { "type": "boolean" },
+        "jtmPerMinggu": { "type": "number" },
+        "waliKelas": { "type": "string", "maxLength": 15 },
+        "noHp": { "type": "string", "maxLength": 25 },
+        "statusAktif": { "type": "string", "enum": ["Aktif", "Cuti", "Mutasi/Pensiun"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "namaLengkap", "jenisKelamin", "jabatan", "statusKepegawaian", "sertifikasi", "jtmPerMinggu", "statusAktif", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Catatan presensi harian peserta didik per tanggal.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "namaSiswa": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "kelas": { "type": "string", "enum": ["1", "2", "3", "4", "5", "6"] },
+        "rombel": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "tanggal": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "status": { "type": "string", "enum": ["Hadir", "Sakit", "Izin", "Alpa"] },
+        "keterangan": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "studentId", "namaSiswa", "kelas", "rombel", "tanggal", "status", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Penilaian Kurikulum Merdeka (Sumatif, KKTP, Ekstrakurikuler, Rapor).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "namaSiswa": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nisn": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{10}$" },
+        "kelas": { "type": "string", "enum": ["1", "2", "3", "4", "5", "6"] },
+        "fase": { "type": "string", "enum": ["A", "B", "C"] },
+        "tahunAjaran": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "mataPelajaran": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "nilaiSumatif": { "type": "number" },
+        "predikatKktp": { "type": "string", "enum": ["Perlu Bimbingan", "Cukup", "Baik", "Sangat Baik"] },
+        "capaianKompetensi": { "type": "string", "maxLength": 600 },
+        "ekstrakurikuler": { "type": "string", "maxLength": 120 },
+        "predikatEkskul": { "type": "string", "enum": ["Sangat Baik", "Baik", "Cukup", "-"] },
+        "catatanWaliKelas": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "studentId", "namaSiswa", "nisn", "kelas", "fase", "tahunAjaran", "semester", "mataPelajaran", "nilaiSumatif", "predikatKktp", "capaianKompetensi", "createdAt", "updatedAt"]
+    },
+    "P5Project": {
+      "title": "P5Project",
+      "description": "Program Projek Penguatan Profil Pelajar Pancasila (P5) SD.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "judulProjek": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "tema": { "type": "string", "enum": ["Gaya Hidup Berkelanjutan", "Kearifan Lokal", "Bhinneka Tunggal Ika", "Bangunlah Jiwa dan Raganya", "Rekayasa dan Teknologi", "Kewirausahaan"] },
+        "fase": { "type": "string", "enum": ["A", "B", "C"] },
+        "kelasTarget": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "dimensiUtama": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "tahunAjaran": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "koordinator": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["Perencanaan", "Pelaksanaan", "Panen Karya", "Selesai"] },
+        "capaianUmum": { "type": "string", "enum": ["BB", "MB", "BSH", "SB"] },
+        "deskripsiProjek": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "judulProjek", "tema", "fase", "kelasTarget", "dimensiUtama", "tahunAjaran", "semester", "koordinator", "status", "capaianUmum", "createdAt", "updatedAt"]
+    },
+    "BosTransaction": {
+      "title": "BosTransaction",
+      "description": "Buku Kas Umum (BKU) Dana BOSP / RKAS sesuai Juknis BOSP.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tanggal": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "noBukti": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "jenis": { "type": "string", "enum": ["Pemasukan", "Pengeluaran"] },
+        "sumberDana": { "type": "string", "enum": ["BOS Reguler", "BOS Kinerja", "BOS Daerah", "Lainnya"] },
+        "komponenBosp": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "standarSnp": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "uraian": { "type": "string", "minLength": 3, "maxLength": 250 },
+        "nominal": { "type": "number" },
+        "statusSpj": { "type": "string", "enum": ["Terverifikasi", "Draft SPJ"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "tanggal", "noBukti", "jenis", "sumberDana", "komponenBosp", "standarSnp", "uraian", "nominal", "statusSpj", "createdAt", "updatedAt"]
+    },
+    "Letter": {
+      "title": "Letter",
+      "description": "Buku Agenda Surat Masuk dan Surat Keluar Tata Usaha SD.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "arah": { "type": "string", "enum": ["Surat Masuk", "Surat Keluar"] },
+        "nomorSurat": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "tanggalSurat": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "klasifikasi": { "type": "string", "enum": ["Undangan Dinas", "Edaran", "Surat Tugas", "Surat Keterangan Siswa", "Surat Mutasi", "Laporan BOSP", "Lainnya"] },
+        "pengirimTujuan": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "perihal": { "type": "string", "minLength": 3, "maxLength": 250 },
+        "sifat": { "type": "string", "enum": ["Biasa", "Penting", "Segera"] },
+        "statusDisposisi": { "type": "string", "enum": ["Menunggu Disposisi", "Ditindaklanjuti", "Diarsipkan"] },
+        "catatan": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "arah", "nomorSurat", "tanggalSurat", "klasifikasi", "pengirimTujuan", "perihal", "sifat", "statusDisposisi", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Kartu Inventaris Barang (KIB) Sarana dan Prasarana Sekolah.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kodeBarang": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "namaBarang": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "kategori": { "type": "string", "enum": ["Meubelair", "TIK & Elektronik", "Buku & Perpustakaan", "Alat Peraga Edukatif", "Olahraga & UKS", "Bangunan & Ruang"] },
+        "lokasiRuang": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tahunPerolehan": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "sumberDana": { "type": "string", "enum": ["BOS Reguler", "APBD/DAK", "Hibah/Komite"] },
+        "jumlah": { "type": "number" },
+        "satuan": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "kondisi": { "type": "string", "enum": ["Baik", "Rusak Ringan", "Rusak Berat"] },
+        "nilaiPerolehan": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kodeBarang", "namaBarang", "kategori", "lokasiRuang", "tahunPerolehan", "sumberDana", "jumlah", "satuan", "kondisi", "nilaiPerolehan", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/schoolProfiles/{schoolId}": {
+      "schema": { "$ref": "#/entities/SchoolProfile" },
+      "description": "Profil identitas SD per operator/admin"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Data induk peserta didik SD"
+    },
+    "/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/Staff" },
+      "description": "Data Pendidik dan Tenaga Kependidikan SD"
+    },
+    "/attendanceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Presensi harian siswa SD"
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Asesmen dan Rapor Kurikulum Merdeka"
+    },
+    "/p5Projects/{projectId}": {
+      "schema": { "$ref": "#/entities/P5Project" },
+      "description": "Projek Penguatan Profil Pelajar Pancasila (P5)"
+    },
+    "/bosTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/BosTransaction" },
+      "description": "Buku Kas Umum BOSP / RKAS SD"
+    },
+    "/letters/{letterId}": {
+      "schema": { "$ref": "#/entities/Letter" },
+      "description": "Agenda Surat Masuk & Keluar SD"
+    },
+    "/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Inventaris Sarana & Prasarana SD"
+    }
+  }
+}
